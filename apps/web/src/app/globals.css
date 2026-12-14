@@ -2,13 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --surface: 15 15 26;
+  --surface-raised: 26 27 46;
+  --surface-overlay: 30 31 53;
+  --surface-border: 42 43 77;
+  --surface-border-subtle: 30 31 53;
+  --text-primary: 224 224 240;
+  --text-secondary: 169 177 214;
+  --text-muted: 122 123 157;
+  --text-faint: 90 91 125;
+  --text-inverted: 15 15 26;
+  --accent-blue: 122 162 247;
+  --accent-purple: 187 154 247;
+  --accent-green: 158 206 106;
+  --accent-cyan: 125 207 255;
+  --accent-orange: 255 158 100;
+  --accent-red: 247 118 142;
+  --accent-pink: 255 0 124;
+  --gold: 255 158 100;
+  --gold-light: 255 189 122;
+  --gold-dark: 232 136 78;
+  --xp: 187 154 247;
+  --xp-light: 208 180 247;
+  --xp-dark: 157 124 224;
+  --streak: 247 118 142;
+  --streak-light: 255 160 178;
+  --streak-dark: 224 86 114;
+  --success: 158 206 106;
+  --warning: 255 158 100;
+  --danger: 247 118 142;
+  --gradient-surface: linear-gradient(135deg, #0a0a1a 0%, #1a1040 50%, #0a0a1a 100%);
+  --gradient-card: linear-gradient(135deg, #1a1f35 0%, #0f1729 100%);
+}
+
+html.light {
+  color-scheme: light;
+  --surface: 248 250 252;
+  --surface-raised: 255 255 255;
+  --surface-overlay: 241 245 249;
+  --surface-border: 226 232 240;
+  --surface-border-subtle: 241 245 249;
+  --text-primary: 30 41 59;
+  --text-secondary: 71 85 105;
+  --text-muted: 100 116 139;
+  --text-faint: 148 163 184;
+  --text-inverted: 15 15 26;
+  --accent-blue: 69 99 199;
+  --accent-purple: 124 58 237;
+  --accent-green: 63 126 41;
+  --accent-cyan: 0 126 170;
+  --accent-orange: 180 83 9;
+  --accent-red: 208 68 92;
+  --accent-pink: 199 0 96;
+  --gold: 180 83 9;
+  --gold-light: 201 119 30;
+  --gold-dark: 154 52 18;
+  --xp: 124 58 237;
+  --xp-light: 147 87 245;
+  --xp-dark: 109 40 217;
+  --streak: 208 68 92;
+  --streak-light: 225 85 106;
+  --streak-dark: 190 45 73;
+  --success: 63 126 41;
+  --warning: 180 83 9;
+  --danger: 208 68 92;
+  --gradient-surface: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f8fafc 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
 @layer base {
   * {
     @apply border-surface-border;
   }
 
+  html,
   body {
     @apply bg-surface text-text-primary antialiased;
+  }
+
+  html,
+  body,
+  #__next {
+    min-height: 100%;
+  }
+
+  body {
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   /* Scrollbar styling */
@@ -20,11 +101,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a2b4d;
+    background: rgb(var(--surface-border));
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3b6d;
+    background: rgb(var(--text-faint));
   }
 }
 
@@ -112,7 +193,7 @@
 
   /* Code block styling (for tutor responses etc.) */
   .code-block {
-    @apply rounded-lg bg-[#1a1b26] border border-surface-border
+    @apply rounded-lg bg-surface-overlay border border-surface-border
            p-5 font-mono text-sm leading-relaxed text-text-secondary
            overflow-x-auto;
   }

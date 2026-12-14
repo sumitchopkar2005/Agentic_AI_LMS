@@ -273,10 +273,8 @@ export default function LoginPage() {
 
         {/* Login card */}
         <div
-          className="backdrop-blur-sm p-8 shadow-2xl"
+          className="backdrop-blur-sm p-8 shadow-2xl bg-surface-raised/95 border border-surface-border"
           style={{
-            background: 'linear-gradient(135deg, rgba(26,27,46,0.9), rgba(15,15,26,0.95))',
-            border: '1px solid rgba(42,43,77,0.8)',
             clipPath: clipOctagon(12),
             animation: 'lp-slideUpFade 0.5s ease-out 0.3s both',
           }}
@@ -314,7 +312,7 @@ export default function LoginPage() {
               type="submit"
               disabled={!email.trim() || loading}
               className="w-full py-3 font-mono font-bold text-sm uppercase tracking-wider
-                         text-[#0f0f1a] disabled:opacity-40 disabled:cursor-not-allowed
+                         text-text-inverted disabled:opacity-40 disabled:cursor-not-allowed
                          transition-all duration-200 flex items-center justify-center gap-2
                          hover:shadow-lg hover:shadow-accent-blue/20 hover:brightness-110 active:scale-[0.98]"
               style={{

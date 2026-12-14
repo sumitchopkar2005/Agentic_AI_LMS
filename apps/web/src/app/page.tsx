@@ -390,7 +390,7 @@ export default function HomePage() {
               className="h-1 rounded-none"
               style={{
                 width: '8px',
-                backgroundColor: i >= 7 && i <= 12 ? '#7aa2f7' : '#2a2b4d',
+                backgroundColor: i >= 7 && i <= 12 ? '#7aa2f7' : 'rgb(var(--surface-border))',
                 animation: `pixelDivider 2s ease-in-out ${i * 0.1}s infinite`,
               }}
             />
@@ -417,7 +417,7 @@ export default function HomePage() {
             className="group relative px-8 py-3 font-mono text-sm font-bold tracking-wider uppercase overflow-hidden"
             style={{
               background: 'linear-gradient(135deg, #7aa2f7, #bb9af7)',
-              color: '#0f0f1a',
+              color: 'rgb(var(--text-inverted))',
               clipPath: 'polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%)',
             }}
           >

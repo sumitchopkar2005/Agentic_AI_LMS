@@ -195,6 +195,8 @@ This launches via Docker Compose:
 | Keycloak | 8081 | `admin` / `admin` |
 | MinIO | 9000 (API), 9001 (console) | `minioadmin` / `minioadmin` |
 
+The local MinIO service uses the license-free Chainguard MinIO image. Existing files in a prior AIStor `miniodata` volume are preserved but are not automatically migrated to the new `miniodata-oss` volume.
+
 ### 3. Set Up Environment
 
 ```bash

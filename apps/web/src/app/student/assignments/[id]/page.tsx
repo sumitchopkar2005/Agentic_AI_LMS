@@ -14,7 +14,7 @@ import type { Assignment, Submission } from '@/types/api';
 const MonacoEditor = dynamic(() => import('@monaco-editor/react').then((m) => m.default), {
   ssr: false,
   loading: () => (
-    <div className="h-[400px] rounded-lg bg-[#1a1b26] flex items-center justify-center">
+    <div className="h-[400px] rounded-lg bg-surface-raised flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-accent-blue/30 border-t-accent-blue rounded-full animate-spin" />
     </div>
   ),
@@ -455,7 +455,7 @@ export default function AssignmentViewPage() {
               )}
 
               {/* Editor + toolbar */}
-              <div className="rounded-xl border border-border overflow-hidden bg-[#1a1b26]">
+              <div className="rounded-xl border border-border overflow-hidden bg-surface-raised">
                 {/* Editor toolbar */}
                 <div className="flex items-center justify-between px-4 py-2 bg-surface-overlay/50 border-b border-border">
                   <div className="flex items-center gap-2">
@@ -584,7 +584,7 @@ export default function AssignmentViewPage() {
                     </button>
                   </div>
 
-                  <div className="p-4 bg-[#1a1b26] max-h-[240px] overflow-y-auto">
+                  <div className="p-4 bg-surface-raised max-h-[240px] overflow-y-auto">
                     {activeTab === 'testcases' && runResult.test_results && (
                       <div className="space-y-2">
                         {runResult.test_results.map((t, i) => (

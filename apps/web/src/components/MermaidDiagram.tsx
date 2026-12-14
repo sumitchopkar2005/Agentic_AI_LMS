@@ -85,7 +85,7 @@ export default function MermaidDiagram({ code }: MermaidDiagramProps) {
   return (
     <div
       ref={containerRef}
-      className="overflow-auto rounded-lg bg-surface-card border border-surface-border p-4"
+      className="overflow-auto rounded-lg bg-surface-raised border border-surface-border p-4"
       dangerouslySetInnerHTML={{ __html: svgContent }}
     />
   );
